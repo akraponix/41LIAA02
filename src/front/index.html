@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,25 +7,63 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <form id ="gameForm">
-        <table>
-            <thead>
-                <tr>
-                    <th>Nom des joueurs</th>
-                </tr>
-            </thead>
-            <tbody id="playersList">
-                <!-- Les joueurs seront ajoutés ici dynamiquement -->
-            </tbody>
-        </table>
-            
-        <button type="button" id="addPlayerBtn">Ajouter un joueur</button>
-        <button type="submit" id="confirmBtn">Confirmer les joueurs</button>
+    <main>
+        <section id="setupSection">
+            <section aria-labelledby="backlogHeading">
+                <h2 id="backlogHeading">Importer un backlog</h2>
+                <form id="backlogForm">
+                    <label for="backlogFile">Fichier JSON du backlog</label>
+                    <input id="backlogFile" name="backlogFile" type="file" accept=".json,application/json" required>
+                    <button type="submit">Importer le backlog</button>
+                </form>
+                <p id="backlogMessage" aria-live="polite"></p>
+            </section>
 
-        <!--<button href="#" id="confirmBtn">Confirmer</button> -->
+            <form id="gameForm">
+                <label for="ruleSelect">Règle de validation des votes</label>
+                <select id="ruleSelect" name="rule" required></select>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom des joueurs</th>
+                        </tr>
+                    </thead>
+                    <tbody id="playersList">
+                    </tbody>
+                </table>
+                <button type="button" id="addPlayerBtn">Ajouter un joueur</button>
+                <button type="submit" id="confirmBtn">Confirmer les joueurs</button>
+            </form>
+            <p id="gameMessage" aria-live="polite"></p>
+        </section>
 
-    </form>
-    
+        <section id="gameSection" aria-labelledby="featureHeading" hidden>
+            <h2 id="featureHeading"></h2>
+            <p id="gameProgress"></p>
+            <p id="votePrompt"></p>
+            <div id="cardChoices" class="cards"></div>
+            <div id="handoff" hidden>
+                <p id="handoffMessage"></p>
+                <button type="button" id="handoffButton"></button>
+            </div>
+            <section id="roundResult" aria-live="polite" hidden>
+                <h3>Votes révélés</h3>
+                <ul id="revealedVotes"></ul>
+                <p id="resultMessage"></p>
+                <button type="button" id="downloadPauseExportButton" hidden>
+                    Télécharger l'export JSON avec les estimations manquantes
+                </button>
+                <button type="button" id="continueGameButton"></button>
+            </section>
+            <section id="finalSummary" aria-live="polite" hidden>
+                <h3>Estimations finales</h3>
+                <ul id="estimationsList"></ul>
+                <button type="button" id="downloadExportButton">Télécharger l'export JSON</button>
+                <button type="button" id="backToSetupButton">Retour à la configuration</button>
+            </section>
+        </section>
+    </main>
+
     <script type="module" src="main.js"></script>
 </body>
 </html>

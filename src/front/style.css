@@ -7,3 +7,18 @@ tr, td, th {
     padding: 10px;
     border: 1px solid #ccc;
 }
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cards[hidden] {
+    display: none;
+}
+
+.cards button {
+    min-width: 48px;
+    min-height: 48px;
+}

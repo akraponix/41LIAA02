@@ -1,6 +1,5 @@
 import { readFileSync, writeFileSync } from "fs";
-
-export const CARTE_CAFE = "cafe";
+import { CARTE_CAFE } from "./partie-core.js";
 
 export function isCoffeeBreak(votes) {
     const values = Object.values(votes);

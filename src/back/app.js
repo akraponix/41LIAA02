@@ -2,7 +2,7 @@ import { existsSync } from "fs";
 import { createInterface } from "node:readline/promises";
 import { stdin, stdout } from "node:process";
 import { gameLoop, resumeGame, DEFAULT_SAVE_PATH } from "../engine/partie.js";
-import { CARTE_CAFE } from "../engine/sauvegarde.js";
+import { CARTE_CAFE } from "../engine/partie-core.js";
 
 const cards = [1, 2, 3, 5, 8, 13, 20, 40, 100, CARTE_CAFE];
 const rule = "strict";

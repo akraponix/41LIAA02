@@ -2,10 +2,18 @@ import { loadBacklog } from "./backlog.js";
 import { readFileSync } from "fs";
 import { createInterface } from "node:readline/promises";
 import { stdin, stdout } from "node:process";
-import { CARTE_CAFE, isCoffeeBreak, createSaveState, saveGame, loadGame } from "./sauvegarde.js";
+import { CARTE_CAFE, createSaveState, saveGame, loadGame } from "./sauvegarde.js";
+import { createGame, resolveVoteRound, validateVote } from "./partie-core.js";
+
+export { createGame, resolveVoteRound, validateVote };
 
 export const DEFAULT_SAVE_PATH = "sauvegarde.json";
 
+/**
+ * Convertit la réponse d'un joueur en carte numérique ou en carte café.
+ * @param {string} answer Réponse saisie par le joueur.
+ * @returns La valeur numérique saisie.
+ */
 export function parseCard(answer) {
     const text = answer.trim().toLowerCase();
     if (text === "cafe" || text === "café") {
@@ -15,77 +23,9 @@ export function parseCard(answer) {
 }
 
 /**
- * Crée une partie avec un nombre de joueurs et leurs pseudos.
- * @param {int} nb 
- * @param {string[]} pseudos 
- * @returns le nombre de joueurs et leurs pseudos
- */
-export function createGame(nb, pseudos) {
-    if (pseudos.length !== nb) {
-        throw new Error("Le nombre de pseudos ne correspond pas au nombre de joueurs");
-    }
-    if (nb < 2) {
-        throw new Error("Il faut au moins 2 joueurs pour créer une partie");
-    }
-    for (const pseudo of pseudos) {
-        if (typeof pseudo !== "string" || pseudo.trim() === "") {
-            throw new Error("Chaque pseudo doit être une chaîne de caractères non vide");
-        }
-    }
-    const uniques = new Set(pseudos.map((p) => p.trim().toLowerCase()));
-    if (uniques.size !== pseudos.length) {
-        throw new Error("Les pseudos doivent être uniques");
-    }
-    return { nb, pseudos };
-}
-
-/**
- * Valide un vote en fonction de la règle et du tour.
- * Table de décision :
- * - strict : validé, voire ligne 1
- * - strict : revote, voire ligne 2
- * - majorité nette : revote, voire ligne 3
- * - majorité nette : validé, voire ligne 4
- * - majorité nette : validé, voire ligne 5
- * - majorité nette : revote, voire ligne 6
- * @param {number[]} votes 
- * @param {string} rule 
- * @param {int} turn 
- * @returns le résultat du vote ou -1 si aucun consensus n'est atteint
- */
-export function validateVote(votes, rule, turn) {
-    if (turn < 1) {
-        throw new Error("Le tour doit être supérieur ou égal à 1");
-    }
-    if (turn === 1) {
-        if (votes.every( (val, i, arr) => val === arr[0] )) {
-            return votes[0];
-        }
-        return -1;
-    }
-    if (rule === "strict") {
-        if (votes.every( (val, i, arr) => val === arr[0] )) {
-            return votes[0];
-        }
-        return -1;
-    }
-    if (rule === "majority_absolute") {
-        const counts = {};
-        for (const vote of votes) {
-            counts[vote] = (counts[vote] || 0) + 1;
-        }
-        const max = Math.max(...Object.values(counts));
-        if (max > votes.length / 2) {
-            return parseInt(Object.keys(counts).find((key) => counts[key] === max));
-        }
-        return -1;
-    }
-}
-
-/**
- * Crée un vote pour les joueurs donnés.
- * @param {string[]} players 
- * @returns l'objet votes avec les pseudos des joueurs comme clés et null comme valeur initiale
+ * Initialise un vote avec une valeur nulle pour chaque joueur.
+ * @param {string[]} players Pseudos des joueurs qui participent au vote.
+ * @returns Votes indexés par pseudo.
  */
 export function createVote(players){
     if (!Array.isArray(players) || players.length < 2) {
@@ -99,10 +39,11 @@ export function createVote(players){
 }
 
 /**
- * Soumet un vote caché pour chaque joueur.
- * @param {string} prompt 
- * @param {Object} votes 
- * @param {number[]} allowedCards 
+ * Demande à chaque joueur de voter sans révéler les votes avant la fin du tour.
+ * @param {string} prompt Texte affiché avant la saisie des votes.
+ * @param {Record<string, null|number|string>} votes Votes initialisés par pseudo.
+ * @param {(number|string)[]} allowedCards Cartes autorisées pour cette partie.
+ * @returns Votes saisis, indexés par pseudo.
  */
 export async function submitHiddenVote(prompt, votes, allowedCards) {
     console.log(`Prompt: ${prompt}`);
@@ -132,17 +73,14 @@ export async function submitHiddenVote(prompt, votes, allowedCards) {
 }
 
 /**
- * Boucle de jeu principale pour estimer les fonctionnalités.
- * Table de décision :
- * - strict : revote, voire ligne 2
- * - majorité nette : revote, voire ligne 3
- * - majorité nette : revote, voire ligne 6
- * @param {string} backlog 
- * @param {string[]} players 
- * @param {number[]} cards
- * @param {string} rule
- * @param {string} [savePath] fichier de sauvegarde écrit si tous les joueurs jouent café
- * @returns {Promise<{statut: string, estimations: Object[]}>} "terminee" ou "pause", et les estimations validées
+ * Charge un backlog et lance son estimation avec les joueurs et les règles indiqués.
+ * La partie est sauvegardée si tous les joueurs choisissent la carte café.
+ * @param {string} backlog Chemin du fichier JSON contenant le backlog.
+ * @param {string[]} players Pseudos des joueurs.
+ * @param {(number|string)[]} cards Cartes autorisées pendant la partie.
+ * @param {string} rule Règle de validation des votes.
+ * @param {string} [savePath=DEFAULT_SAVE_PATH] Chemin de sauvegarde en cas de pause.
+ * @returns Résultat de la partie et estimations validées.
  */
 export async function gameLoop(backlog, players, cards, rule, savePath = DEFAULT_SAVE_PATH) {
     const loaded_backlog = loadBacklog(readFileSync(backlog));
@@ -151,12 +89,24 @@ export async function gameLoop(backlog, players, cards, rule, savePath = DEFAULT
     return playFeatures(state, savePath);
 }
 
+/**
+ * Charge la sauvegarde existante et reprend l'estimation des fonctionnalités restantes.
+ * @param {string} [savePath=DEFAULT_SAVE_PATH] Chemin du fichier de sauvegarde.
+ * @returns Résultat de la reprise et estimations validées.
+ */
 export async function resumeGame(savePath = DEFAULT_SAVE_PATH) {
     const state = loadGame(savePath);
     console.log(`Reprise de la partie sauvegardée dans ${savePath}`);
     return playFeatures(state, savePath);
 }
 
+/**
+ * Exécute les votes pour chaque fonctionnalité restante du backlog.
+ * Une pause sauvegarde l'index courant; un consensus ajoute l'estimation et poursuit.
+ * @param {{joueurs: string[], regle: string, cartes: (number|string)[], backlog: {projet?: string, fonctionnalites: {id: string, titre: string}[]}, estimations: {id: string, titre: string, difficulte: number}[], indexCourant: number}} state État courant de la partie.
+ * @param {string} savePath Chemin utilisé pour enregistrer la partie en pause.
+ * @returns Résultat de la partie et estimations validées.
+ */
 async function playFeatures(state, savePath) {
     const { joueurs, regle, cartes, backlog } = state;
     const estimations = state.estimations.map((e) => ({ ...e }));
@@ -176,23 +126,23 @@ async function playFeatures(state, savePath) {
             const prompt = `Estimation pour la fonctionnalité "${feature.titre}" (ID: ${feature.id})`;
             votes = await submitHiddenVote(prompt, votes, cartes);
             console.log("Votes:",JSON.stringify(votes));
-            if (isCoffeeBreak(votes)) {
+            const result = resolveVoteRound(Object.values(votes), regle, turn);
+            if (result.status === "pause") {
                 const saved = createSaveState(joueurs, regle, cartes, backlog, estimations, index);
                 saveGame(saved, savePath);
                 console.log(`\tTout le monde a joué café : partie sauvegardée dans ${savePath}. À plus tard !\n`);
                 return { statut: "pause", estimations };
             }
-            if (Object.values(votes).includes(CARTE_CAFE)) {
+            if (result.status === "retry") {
                 console.log(`\tTous les joueurs doivent jouer café pour faire une pause : on revote.\n`);
                 continue;
             }
-            const result = validateVote(Object.values(votes), regle, turn);
-            agreed = result !== -1;
-            if (result === -1) {
+            agreed = result.status === "consensus";
+            if (result.status === "revote") {
                 console.log(`\tAucun consensus n'a été atteint.\n`);
             } else {
-                console.log(`\tLe consensus est atteint avec la valeur : ${result}\n`);
-                estimations.push({ id: feature.id, titre: feature.titre, difficulte: result });
+                console.log(`\tLe consensus est atteint avec la valeur : ${result.value}\n`);
+                estimations.push({ id: feature.id, titre: feature.titre, difficulte: result.value });
             }
             turn++;
         }

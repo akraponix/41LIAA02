@@ -11,12 +11,14 @@ export function loadBacklog(backlog) {
         throw new Error("Le backlog n'est pas un JSON valide");
     }
     //backlog vide
-    if (!Array.isArray(json.fonctionnalites) || json.fonctionnalites.length === 0) {
+    if (!json || typeof json !== "object" || Array.isArray(json)
+        || !Array.isArray(json.fonctionnalites) || json.fonctionnalites.length === 0) {
         throw new Error("Le backlog est vide");
     }
     //on doit vérifier que chaque fonctionnalité a un id et un titre
     for (const f of json.fonctionnalites) {
-        if (typeof f.id !== "string" || typeof f.titre !== "string") {
+        if (!f || typeof f !== "object"
+            || typeof f.id !== "string" || typeof f.titre !== "string") {
             throw new Error("Chaque fonctionnalité doit avoir un id et un titre");
         }
     }
