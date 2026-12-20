@@ -104,7 +104,189 @@
     
 
     
-    <h4 class="name" id="createGame"><span class="type-signature"></span>createGame<span class="signature">(nb, pseudos)</span><span class="type-signature"></span></h4>
+    <h4 class="name" id="completeEstimations"><span class="type-signature"></span>completeEstimations<span class="signature">(backlog, estimations)</span><span class="type-signature"> &rarr; {Array.&lt;Object>}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Complète les estimations manquantes pour produire un export de backlog entier.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>backlog</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Object</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Backlog contenant les fonctionnalités à estimer.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>estimations</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Array.&lt;Object></span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Estimations déjà validées.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="partie-core.js.html">partie-core.js</a>, <a href="partie-core.js.html#line86">line 86</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    Estimations complétées avec -1 pour les fonctionnalités non estimées.
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Array.&lt;Object></span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="createGame"><span class="type-signature"></span>createGame<span class="signature">(nb, pseudos)</span><span class="type-signature"> &rarr; {Object}</span></h4>
     
 
     
@@ -154,7 +336,7 @@
             <td class="type">
             
                 
-<span class="param-type">int</span>
+<span class="param-type">number</span>
 
 
             
@@ -228,7 +410,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="partie.js.html">partie.js</a>, <a href="partie.js.html#line23">line 23</a>
+        <a href="partie-core.js.html">partie-core.js</a>, <a href="partie-core.js.html#line9">line 9</a>
     </li></ul></dd>
     
 
@@ -257,10 +439,22 @@
 
         
 <div class="param-desc">
-    le nombre de joueurs et leurs pseudos
+    Partie contenant le nombre et les pseudos des joueurs.
 </div>
 
 
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Object</span>
+
+
+    </dd>
+</dl>
 
     
 
@@ -274,7 +468,7 @@
     
 
     
-    <h4 class="name" id="createVote"><span class="type-signature"></span>createVote<span class="signature">(players)</span><span class="type-signature"></span></h4>
+    <h4 class="name" id="createVote"><span class="type-signature"></span>createVote<span class="signature">(players)</span><span class="type-signature"> &rarr; {Object}</span></h4>
     
 
     
@@ -282,7 +476,7 @@
 
 
 <div class="description">
-    Crée un vote pour les joueurs donnés.
+    Initialise un vote avec une valeur nulle pour chaque joueur.
 </div>
 
 
@@ -334,7 +528,7 @@
 
             
 
-            <td class="description last"></td>
+            <td class="description last">Pseudos des joueurs qui participent au vote.</td>
         </tr>
 
     
@@ -375,7 +569,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="partie.js.html">partie.js</a>, <a href="partie.js.html#line90">line 90</a>
+        <a href="partie.js.html">partie.js</a>, <a href="partie.js.html#line30">line 30</a>
     </li></ul></dd>
     
 
@@ -404,10 +598,22 @@
 
         
 <div class="param-desc">
-    l'objet votes avec les pseudos des joueurs comme clés et null comme valeur initiale
+    Votes indexés par pseudo, initialisés à null.
 </div>
 
 
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Object</span>
+
+
+    </dd>
+</dl>
 
     
 
@@ -421,7 +627,7 @@
     
 
     
-    <h4 class="name" id="gameLoop"><span class="type-signature"></span>gameLoop<span class="signature">(backlog, players, cards, rule, savePath<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;{statut: string, estimations: Array.&lt;Object>}>}</span></h4>
+    <h4 class="name" id="gameLoop"><span class="type-signature"></span>gameLoop<span class="signature">(backlog, players, cards, rule, savePath<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;Object>}</span></h4>
     
 
     
@@ -429,11 +635,8 @@
 
 
 <div class="description">
-    Boucle de jeu principale pour estimer les fonctionnalités.
-Table de décision :
-- strict : revote, voire ligne 2
-- majorité nette : revote, voire ligne 3
-- majorité nette : revote, voire ligne 6
+    Charge un backlog et lance son estimation avec les joueurs et les règles indiqués.
+La partie est sauvegardée si tous les joueurs choisissent la carte café.
 </div>
 
 
@@ -460,6 +663,8 @@ Table de décision :
         <th>Attributes</th>
         
 
+        
+        <th>Default</th>
         
 
         <th class="last">Description</th>
@@ -494,8 +699,12 @@ Table de décision :
             
 
             
+                <td class="default">
+                
+                </td>
+            
 
-            <td class="description last"></td>
+            <td class="description last">Chemin du fichier JSON contenant le backlog.</td>
         </tr>
 
     
@@ -525,8 +734,12 @@ Table de décision :
             
 
             
+                <td class="default">
+                
+                </td>
+            
 
-            <td class="description last"></td>
+            <td class="description last">Pseudos des joueurs.</td>
         </tr>
 
     
@@ -539,7 +752,7 @@ Table de décision :
             <td class="type">
             
                 
-<span class="param-type">Array.&lt;number></span>
+<span class="param-type">Array.&lt;(number|string)></span>
 
 
             
@@ -556,8 +769,12 @@ Table de décision :
             
 
             
+                <td class="default">
+                
+                </td>
+            
 
-            <td class="description last"></td>
+            <td class="description last">Cartes autorisées pendant la partie.</td>
         </tr>
 
     
@@ -587,8 +804,12 @@ Table de décision :
             
 
             
+                <td class="default">
+                
+                </td>
+            
 
-            <td class="description last"></td>
+            <td class="description last">Règle de validation des votes.</td>
         </tr>
 
     
@@ -620,8 +841,14 @@ Table de décision :
             
 
             
+                <td class="default">
+                
+                    DEFAULT_SAVE_PATH
+                
+                </td>
+            
 
-            <td class="description last">fichier de sauvegarde écrit si tous les joueurs jouent café</td>
+            <td class="description last">Chemin de sauvegarde en cas de pause.</td>
         </tr>
 
     
@@ -662,7 +889,7 @@ Table de décision :
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="partie.js.html">partie.js</a>, <a href="partie.js.html#line147">line 147</a>
+        <a href="partie.js.html">partie.js</a>, <a href="partie.js.html#line85">line 85</a>
     </li></ul></dd>
     
 
@@ -691,7 +918,7 @@ Table de décision :
 
         
 <div class="param-desc">
-    "terminee" ou "pause", et les estimations validées
+    Résultat de la partie et estimations validées.
 </div>
 
 
@@ -702,7 +929,166 @@ Table de décision :
     </dt>
     <dd>
         
-<span class="param-type">Promise.&lt;{statut: string, estimations: Array.&lt;Object>}></span>
+<span class="param-type">Promise.&lt;Object></span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="getIncompleteProgress"><span class="type-signature"></span>getIncompleteProgress<span class="signature">(fonctionnalites)</span><span class="type-signature"> &rarr; {Object}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Prépare la reprise d'un export incomplet à sa première fonctionnalité non estimée.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>fonctionnalites</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Array.&lt;Object></span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Fonctionnalités avec leur difficulté estimée.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="partie-core.js.html">partie-core.js</a>, <a href="partie-core.js.html#line100">line 100</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    Index de la première estimation à -1 et estimations déjà validées.
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Object</span>
 
 
     </dd>
@@ -867,7 +1253,7 @@ Table de décision :
     
 
     
-    <h4 class="name" id="submitHiddenVote"><span class="type-signature"></span>submitHiddenVote<span class="signature">(prompt, votes, allowedCards)</span><span class="type-signature"></span></h4>
+    <h4 class="name" id="parseCard"><span class="type-signature"></span>parseCard<span class="signature">(answer)</span><span class="type-signature"> &rarr; {number|string}</span></h4>
     
 
     
@@ -875,7 +1261,736 @@ Table de décision :
 
 
 <div class="description">
-    Soumet un vote caché pour chaque joueur.
+    Convertit la réponse d'un joueur en carte numérique ou en carte café.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>answer</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">string</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Réponse saisie par le joueur.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="partie.js.html">partie.js</a>, <a href="partie.js.html#line17">line 17</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    La valeur numérique saisie ou la carte café.
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">number</span>
+|
+
+<span class="param-type">string</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="playFeatures"><span class="type-signature">(async) </span>playFeatures<span class="signature">(state, savePath)</span><span class="type-signature"> &rarr; {Promise.&lt;Object>}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Exécute les votes pour chaque fonctionnalité restante du backlog.
+Une pause sauvegarde l'index courant; un consensus ajoute l'estimation et poursuit.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>state</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Object</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">État courant de la partie.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>savePath</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">string</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Chemin utilisé pour enregistrer la partie en pause.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="partie.js.html">partie.js</a>, <a href="partie.js.html#line110">line 110</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    Résultat de la partie et estimations validées.
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Promise.&lt;Object></span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="resolveVoteRound"><span class="type-signature"></span>resolveVoteRound<span class="signature">(votes, rule, turn)</span><span class="type-signature"> &rarr; {Object}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Détermine l'issue d'un tour de vote, y compris les demandes de pause.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>votes</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Array.&lt;(number|string)></span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last"></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>rule</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">string</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last"></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>turn</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">number</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last"></td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="partie-core.js.html">partie-core.js</a>, <a href="partie-core.js.html#line63">line 63</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    Résultat avec un statut et, en cas de consensus, la valeur retenue.
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Object</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="resumeGame"><span class="type-signature"></span>resumeGame<span class="signature">(savePath<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;Object>}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Charge la sauvegarde existante et reprend l'estimation des fonctionnalités restantes.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+        <th>Attributes</th>
+        
+
+        
+        <th>Default</th>
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>savePath</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">string</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                    DEFAULT_SAVE_PATH
+                
+                </td>
+            
+
+            <td class="description last">Chemin du fichier de sauvegarde.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="partie.js.html">partie.js</a>, <a href="partie.js.html#line97">line 97</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    Résultat de la reprise et estimations validées.
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Promise.&lt;Object></span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="submitHiddenVote"><span class="type-signature"></span>submitHiddenVote<span class="signature">(prompt, votes, allowedCards)</span><span class="type-signature"> &rarr; {Promise.&lt;Object>}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Demande à chaque joueur de voter sans révéler les votes avant la fin du tour.
 </div>
 
 
@@ -927,7 +2042,7 @@ Table de décision :
 
             
 
-            <td class="description last"></td>
+            <td class="description last">Texte affiché avant la saisie des votes.</td>
         </tr>
 
     
@@ -950,7 +2065,7 @@ Table de décision :
 
             
 
-            <td class="description last"></td>
+            <td class="description last">Votes initialisés par pseudo.</td>
         </tr>
 
     
@@ -963,7 +2078,7 @@ Table de décision :
             <td class="type">
             
                 
-<span class="param-type">Array.&lt;number></span>
+<span class="param-type">Array.&lt;(number|string)></span>
 
 
             
@@ -973,7 +2088,7 @@ Table de décision :
 
             
 
-            <td class="description last"></td>
+            <td class="description last">Cartes autorisées pour cette partie.</td>
         </tr>
 
     
@@ -1014,7 +2129,7 @@ Table de décision :
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="partie.js.html">partie.js</a>, <a href="partie.js.html#line107">line 107</a>
+        <a href="partie.js.html">partie.js</a>, <a href="partie.js.html#line48">line 48</a>
     </li></ul></dd>
     
 
@@ -1039,6 +2154,28 @@ Table de décision :
 
 
 
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    Votes saisis, indexés par pseudo.
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Promise.&lt;Object></span>
+
+
+    </dd>
+</dl>
+
+    
 
 
 
@@ -1050,7 +2187,7 @@ Table de décision :
     
 
     
-    <h4 class="name" id="validateVote"><span class="type-signature"></span>validateVote<span class="signature">(votes, rule, turn)</span><span class="type-signature"></span></h4>
+    <h4 class="name" id="validateVote"><span class="type-signature"></span>validateVote<span class="signature">(votes, rule, turn)</span><span class="type-signature"> &rarr; {number}</span></h4>
     
 
     
@@ -1059,13 +2196,6 @@ Table de décision :
 
 <div class="description">
     Valide un vote en fonction de la règle et du tour.
-Table de décision :
-- strict : validé, voire ligne 1
-- strict : revote, voire ligne 2
-- majorité nette : revote, voire ligne 3
-- majorité nette : validé, voire ligne 4
-- majorité nette : validé, voire ligne 5
-- majorité nette : revote, voire ligne 6
 </div>
 
 
@@ -1107,7 +2237,7 @@ Table de décision :
             <td class="type">
             
                 
-<span class="param-type">Array.&lt;number></span>
+<span class="param-type">Array.&lt;(number|string)></span>
 
 
             
@@ -1153,7 +2283,7 @@ Table de décision :
             <td class="type">
             
                 
-<span class="param-type">int</span>
+<span class="param-type">number</span>
 
 
             
@@ -1204,7 +2334,7 @@ Table de décision :
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="partie.js.html">partie.js</a>, <a href="partie.js.html#line56">line 56</a>
+        <a href="partie-core.js.html">partie-core.js</a>, <a href="partie-core.js.html#line35">line 35</a>
     </li></ul></dd>
     
 
@@ -1233,10 +2363,22 @@ Table de décision :
 
         
 <div class="param-desc">
-    le résultat du vote ou -1 si aucun consensus n'est atteint
+    La carte retenue ou -1 si aucun consensus n'est atteint.
 </div>
 
 
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">number</span>
+
+
+    </dd>
+</dl>
 
     
 
@@ -1260,13 +2402,13 @@ Table de décision :
 </div>
 
 <nav>
-    <h2><a href="index.html">Home</a></h2><h3>Global</h3><ul><li><a href="global.html#createGame">createGame</a></li><li><a href="global.html#createVote">createVote</a></li><li><a href="global.html#gameLoop">gameLoop</a></li><li><a href="global.html#loadBacklog">loadBacklog</a></li><li><a href="global.html#submitHiddenVote">submitHiddenVote</a></li><li><a href="global.html#validateVote">validateVote</a></li></ul>
+    <h2><a href="index.html">Home</a></h2><h3>Global</h3><ul><li><a href="global.html#completeEstimations">completeEstimations</a></li><li><a href="global.html#createGame">createGame</a></li><li><a href="global.html#createVote">createVote</a></li><li><a href="global.html#gameLoop">gameLoop</a></li><li><a href="global.html#getIncompleteProgress">getIncompleteProgress</a></li><li><a href="global.html#loadBacklog">loadBacklog</a></li><li><a href="global.html#parseCard">parseCard</a></li><li><a href="global.html#playFeatures">playFeatures</a></li><li><a href="global.html#resolveVoteRound">resolveVoteRound</a></li><li><a href="global.html#resumeGame">resumeGame</a></li><li><a href="global.html#submitHiddenVote">submitHiddenVote</a></li><li><a href="global.html#validateVote">validateVote</a></li></ul>
 </nav>
 
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Sun Dec 20 2026 14:45:40 GMT+0000 (Coordinated Universal Time)
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Sun Dec 20 2026 20:01:56 GMT+0000 (Coordinated Universal Time)
 </footer>
 
 <script> prettyPrint(); </script>
