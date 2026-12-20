@@ -3,6 +3,12 @@ import { readFileSync } from "fs";
 import { createInterface } from "node:readline/promises";
 import { stdin, stdout } from "node:process";
 
+/**
+ * Crée une partie avec un nombre de joueurs et leurs pseudos.
+ * @param {int} nb 
+ * @param {string[]} pseudos 
+ * @returns le nombre de joueurs et leurs pseudos
+ */
 export function createGame(nb, pseudos) {
     if (pseudos.length !== nb) {
         throw new Error("Le nombre de pseudos ne correspond pas au nombre de joueurs");
@@ -22,6 +28,20 @@ export function createGame(nb, pseudos) {
     return { nb, pseudos };
 }
 
+/**
+ * Valide un vote en fonction de la règle et du tour.
+ * Table de décision :
+ * - strict : validé, voire ligne 1
+ * - strict : revote, voire ligne 2
+ * - majorité nette : revote, voire ligne 3
+ * - majorité nette : validé, voire ligne 4
+ * - majorité nette : validé, voire ligne 5
+ * - majorité nette : revote, voire ligne 6
+ * @param {number[]} votes 
+ * @param {string} rule 
+ * @param {int} turn 
+ * @returns le résultat du vote ou -1 si aucun consensus n'est atteint
+ */
 export function validateVote(votes, rule, turn) {
     if (turn < 1) {
         throw new Error("Le tour doit être supérieur ou égal à 1");
@@ -51,6 +71,11 @@ export function validateVote(votes, rule, turn) {
     }
 }
 
+/**
+ * Crée un vote pour les joueurs donnés.
+ * @param {string[]} players 
+ * @returns l'objet votes avec les pseudos des joueurs comme clés et null comme valeur initiale
+ */
 export function createVote(players){
     if (!Array.isArray(players) || players.length < 2) {
         throw new Error("Il faut au moins 2 joueurs pour créer un vote");
@@ -62,6 +87,12 @@ export function createVote(players){
     return votes;
 }
 
+/**
+ * Soumet un vote caché pour chaque joueur.
+ * @param {string} prompt 
+ * @param {Object} votes 
+ * @param {number[]} allowedCards 
+ */
 export async function submitHiddenVote(prompt, votes, allowedCards) {
     console.log(`Prompt: ${prompt}`);
     const rl = createInterface({
@@ -89,12 +120,17 @@ export async function submitHiddenVote(prompt, votes, allowedCards) {
     }
 }
 
-export function processVote(prompt, votes, rule, turn) {
-    console.log("Votes:",JSON.stringify(votes));
-    const result = validateVote(Object.values(votes), rule, turn);
-    return result;
-}
-
+/**
+ * Boucle de jeu principale pour estimer les fonctionnalités.
+ * Table de décision :
+ * - strict : revote, voire ligne 2
+ * - majorité nette : revote, voire ligne 3
+ * - majorité nette : revote, voire ligne 6
+ * @param {string} backlog 
+ * @param {string[]} players 
+ * @param {number[]} cards 
+ * @param {string} rule 
+ */
 export async function gameLoop(backlog, players, cards, rule) {
     const loaded_backlog = loadBacklog(readFileSync(backlog));
     const loaded_players = createGame(players.length, players).pseudos;

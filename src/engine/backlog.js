@@ -1,3 +1,8 @@
+/**
+ * Charge un backlog à partir d'une chaîne de caractères JSON.
+ * @param {string} backlog 
+ * @returns l'objet backlog chargé
+ */
 export function loadBacklog(backlog) {
     let json;
     try {

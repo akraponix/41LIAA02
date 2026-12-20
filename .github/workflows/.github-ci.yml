@@ -8,7 +8,7 @@ on:
 
 permissions:
   contents: read
-  
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -22,3 +22,26 @@ jobs:
       - run: npm ci
 
       - run: npm test
+
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup Node
+      uses: actions/setup-node@v4
+
+    - name : Install JsDoc
+      run : npm install -g jsdoc
+
+    - name: Generate Documentation
+      run: jsdoc *.js
+
+    - name: Deploy Documentation
+    
+      uses: peaceiris/actions-gh-pages@v3
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./out
