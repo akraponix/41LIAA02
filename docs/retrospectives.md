@@ -33,7 +33,7 @@ On a pas eu d'autre binome...
 
 ### Intégration continue
 
-Run de CI avec l'étape de documentation : <lien du run>
+Run de CI avec l'étape de documentation : https://github.com/akraponix/41LIAA02/actions/runs/50639271939
 
 ---
 
@@ -43,9 +43,16 @@ Run de CI avec l'étape de documentation : <lien du run>
 
 | US | Estimation (points) | Temps réel passé | Commentaire |
 |---|---|---|---|
-| | | | |
+| US-01 | 3 | 30m | |
+| US-02 | 5 | 5m | |
+| US-03 | 8 | 5m | |
+| US-04 | 8 | 5m | |
+| US-05 | 13 | 10m | |
+| US-06 | 20 | 30m | |
 
 Conclusion sur l'estimation en difficulté (2 lignes) :
+
+Étant donné que nous avions bien discuté de l'estimation et que nous avions souvent un avis proche de base, nous n'étions pas très loin d ela réalité.
 
 ### 2. Une pratique
 
@@ -53,6 +60,6 @@ Parmi la programmation par paires, les tests écrits avant le code, l'intégrati
 
 ### 3. L'IA
 
-- Tâches où elle a fait gagner du temps, et tâches où elle en a fait perdre (d'après `AI_LOG.md`) :
-- Nombre de propositions rejetées ou corrigées :
-- Ce que nous ferions différemment :
+- Tâches où elle a fait gagner du temps, et tâches où elle en a fait perdre (d'après `AI_LOG.md`) : Pour les taches purement techniques où toute la réflexion a été faite en amont. / Les tâches où elle a trop de choix possibles et un seul ne nous convient réellement.
+- Nombre de propositions rejetées ou corrigées : ~10
+- Ce que nous ferions différemment : On s'est pris un peu trop tard sur le rendu, donc on a pas pu tout bien planifier avant de l'utiliser.

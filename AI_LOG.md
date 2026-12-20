@@ -10,5 +10,6 @@
 | Copilot (vscode) | GPT-5.6 Luna | Autocomplétion |
 | Copilot (vscode) | mai-code-2-flash | Autocomplétion |
 | Copilot (vscode) | mai-code-2-flash | Chat |
+| Copilot (vscode) | GPT-5.6 Luna | Chat |
 
 Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : <oui : chemin / non>
