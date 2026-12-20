@@ -30,6 +30,17 @@
 import { readFileSync } from "fs";
 import { createInterface } from "node:readline/promises";
 import { stdin, stdout } from "node:process";
+import { CARTE_CAFE, isCoffeeBreak, createSaveState, saveGame, loadGame } from "./sauvegarde.js";
+
+export const DEFAULT_SAVE_PATH = "sauvegarde.json";
+
+export function parseCard(answer) {
+    const text = answer.trim().toLowerCase();
+    if (text === "cafe" || text === "café") {
+        return CARTE_CAFE;
+    }
+    return Number(text);
+}
 
 /**
  * Crée une partie avec un nombre de joueurs et leurs pseudos.
@@ -135,7 +146,7 @@ export async function submitHiddenVote(prompt, votes, allowedCards) {
                 const answer = await rl.question(
                     `Joueur ${player}, saisissez votre vote : `
                 );
-                vote = Number(answer.trim());
+                vote = parseCard(answer);
                 if (allowedCards.includes(vote)) {
                     break;
                 };
@@ -156,36 +167,65 @@ export async function submitHiddenVote(prompt, votes, allowedCards) {
  * - majorité nette : revote, voire ligne 6
  * @param {string} backlog 
  * @param {string[]} players 
- * @param {number[]} cards 
- * @param {string} rule 
+ * @param {number[]} cards
+ * @param {string} rule
+ * @param {string} [savePath] fichier de sauvegarde écrit si tous les joueurs jouent café
+ * @returns {Promise&lt;{statut: string, estimations: Object[]}>} "terminee" ou "pause", et les estimations validées
  */
-export async function gameLoop(backlog, players, cards, rule) {
+export async function gameLoop(backlog, players, cards, rule, savePath = DEFAULT_SAVE_PATH) {
     const loaded_backlog = loadBacklog(readFileSync(backlog));
     const loaded_players = createGame(players.length, players).pseudos;
-    console.log(`Planning Poker pour le projet : ${loaded_backlog.projet}`);
-    console.log(`Règle de vote : ${rule}`);
-    console.log(`Joueurs : ${loaded_players.join(", ")}`);
-    console.log(`Cartes disponibles : ${cards.join(", ")}`);
-    console.log(`Nombre de fonctionnalités à estimer : ${loaded_backlog.fonctionnalites.length}\n`);
-    for (const feature of loaded_backlog.fonctionnalites) {
+    const state = createSaveState(loaded_players, rule, cards, loaded_backlog, [], 0);
+    return playFeatures(state, savePath);
+}
+
+export async function resumeGame(savePath = DEFAULT_SAVE_PATH) {
+    const state = loadGame(savePath);
+    console.log(`Reprise de la partie sauvegardée dans ${savePath}`);
+    return playFeatures(state, savePath);
+}
+
+async function playFeatures(state, savePath) {
+    const { joueurs, regle, cartes, backlog } = state;
+    const estimations = state.estimations.map((e) => ({ ...e }));
+    console.log(`Planning Poker pour le projet : ${backlog.projet}`);
+    console.log(`Règle de vote : ${regle}`);
+    console.log(`Joueurs : ${joueurs.join(", ")}`);
+    console.log(`Cartes disponibles : ${cartes.join(", ")}`);
+    console.log(`Nombre de fonctionnalités à estimer : ${backlog.fonctionnalites.length}`);
+    console.log(`Déjà estimées : ${estimations.length}\n`);
+    for (let index = state.indexCourant; index &lt; backlog.fonctionnalites.length; index++) {
+        const feature = backlog.fonctionnalites[index];
         let turn = 1;
         let agreed = false;
         while (!agreed) {
             console.log(`Tour ${turn}: Estimation de la fonctionnalité "${feature.titre}" (ID: ${feature.id})`);
-            let votes = createVote(loaded_players);
+            let votes = createVote(joueurs);
             const prompt = `Estimation pour la fonctionnalité "${feature.titre}" (ID: ${feature.id})`;
-            votes = await submitHiddenVote(prompt, votes, cards);
+            votes = await submitHiddenVote(prompt, votes, cartes);
             console.log("Votes:",JSON.stringify(votes));
-            const result = validateVote(Object.values(votes), rule, turn);
+            if (isCoffeeBreak(votes)) {
+                const saved = createSaveState(joueurs, regle, cartes, backlog, estimations, index);
+                saveGame(saved, savePath);
+                console.log(`\tTout le monde a joué café : partie sauvegardée dans ${savePath}. À plus tard !\n`);
+                return { statut: "pause", estimations };
+            }
+            if (Object.values(votes).includes(CARTE_CAFE)) {
+                console.log(`\tTous les joueurs doivent jouer café pour faire une pause : on revote.\n`);
+                continue;
+            }
+            const result = validateVote(Object.values(votes), regle, turn);
             agreed = result !== -1;
             if (result === -1) {
                 console.log(`\tAucun consensus n'a été atteint.\n`);
             } else {
                 console.log(`\tLe consensus est atteint avec la valeur : ${result}\n`);
+                estimations.push({ id: feature.id, titre: feature.titre, difficulte: result });
             }
             turn++;
         }
     }
+    return { statut: "terminee", estimations };
 }</code></pre>
         </article>
     </section>
@@ -202,7 +242,7 @@ export async function gameLoop(backlog, players, cards, rule) {
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Sun Dec 20 2026 14:42:41 GMT+0000 (Coordinated Universal Time)
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Sun Dec 20 2026 14:45:40 GMT+0000 (Coordinated Universal Time)
 </footer>
 
 <script> prettyPrint(); </script>
