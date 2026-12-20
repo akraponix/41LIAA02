@@ -12,7 +12,7 @@ export const DEFAULT_SAVE_PATH = "sauvegarde.json";
 /**
  * Convertit la réponse d'un joueur en carte numérique ou en carte café.
  * @param {string} answer Réponse saisie par le joueur.
- * @returns La valeur numérique saisie.
+ * @returns {number|string} La valeur numérique saisie ou la carte café.
  */
 export function parseCard(answer) {
     const text = answer.trim().toLowerCase();
@@ -24,8 +24,8 @@ export function parseCard(answer) {
 
 /**
  * Initialise un vote avec une valeur nulle pour chaque joueur.
- * @param {string[]} players Pseudos des joueurs qui participent au vote.
- * @returns Votes indexés par pseudo.
+ * @param {Array.<string>} players Pseudos des joueurs qui participent au vote.
+ * @returns {Object} Votes indexés par pseudo, initialisés à null.
  */
 export function createVote(players){
     if (!Array.isArray(players) || players.length < 2) {
@@ -41,9 +41,9 @@ export function createVote(players){
 /**
  * Demande à chaque joueur de voter sans révéler les votes avant la fin du tour.
  * @param {string} prompt Texte affiché avant la saisie des votes.
- * @param {Record<string, null|number|string>} votes Votes initialisés par pseudo.
- * @param {(number|string)[]} allowedCards Cartes autorisées pour cette partie.
- * @returns Votes saisis, indexés par pseudo.
+ * @param {Object} votes Votes initialisés par pseudo.
+ * @param {Array.<(number|string)>} allowedCards Cartes autorisées pour cette partie.
+ * @returns {Promise<Object>} Votes saisis, indexés par pseudo.
  */
 export async function submitHiddenVote(prompt, votes, allowedCards) {
     console.log(`Prompt: ${prompt}`);
@@ -76,11 +76,11 @@ export async function submitHiddenVote(prompt, votes, allowedCards) {
  * Charge un backlog et lance son estimation avec les joueurs et les règles indiqués.
  * La partie est sauvegardée si tous les joueurs choisissent la carte café.
  * @param {string} backlog Chemin du fichier JSON contenant le backlog.
- * @param {string[]} players Pseudos des joueurs.
- * @param {(number|string)[]} cards Cartes autorisées pendant la partie.
+ * @param {Array.<string>} players Pseudos des joueurs.
+ * @param {Array.<(number|string)>} cards Cartes autorisées pendant la partie.
  * @param {string} rule Règle de validation des votes.
  * @param {string} [savePath=DEFAULT_SAVE_PATH] Chemin de sauvegarde en cas de pause.
- * @returns Résultat de la partie et estimations validées.
+ * @returns {Promise<Object>} Résultat de la partie et estimations validées.
  */
 export async function gameLoop(backlog, players, cards, rule, savePath = DEFAULT_SAVE_PATH) {
     const loaded_backlog = loadBacklog(readFileSync(backlog));
@@ -92,7 +92,7 @@ export async function gameLoop(backlog, players, cards, rule, savePath = DEFAULT
 /**
  * Charge la sauvegarde existante et reprend l'estimation des fonctionnalités restantes.
  * @param {string} [savePath=DEFAULT_SAVE_PATH] Chemin du fichier de sauvegarde.
- * @returns Résultat de la reprise et estimations validées.
+ * @returns {Promise<Object>} Résultat de la reprise et estimations validées.
  */
 export async function resumeGame(savePath = DEFAULT_SAVE_PATH) {
     const state = loadGame(savePath);
@@ -103,9 +103,9 @@ export async function resumeGame(savePath = DEFAULT_SAVE_PATH) {
 /**
  * Exécute les votes pour chaque fonctionnalité restante du backlog.
  * Une pause sauvegarde l'index courant; un consensus ajoute l'estimation et poursuit.
- * @param {{joueurs: string[], regle: string, cartes: (number|string)[], backlog: {projet?: string, fonctionnalites: {id: string, titre: string}[]}, estimations: {id: string, titre: string, difficulte: number}[], indexCourant: number}} state État courant de la partie.
+ * @param {Object} state État courant de la partie.
  * @param {string} savePath Chemin utilisé pour enregistrer la partie en pause.
- * @returns Résultat de la partie et estimations validées.
+ * @returns {Promise<Object>} Résultat de la partie et estimations validées.
  */
 async function playFeatures(state, savePath) {
     const { joueurs, regle, cartes, backlog } = state;
