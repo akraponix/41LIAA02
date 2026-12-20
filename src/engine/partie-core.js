@@ -3,8 +3,8 @@ export const CARTE_CAFE = "cafe";
 /**
  * Crée une partie avec un nombre de joueurs et leurs pseudos.
  * @param {number} nb
- * @param {string[]} pseudos
- * @returns {{nb: number, pseudos: string[]}}
+ * @param {Array.<string>} pseudos
+ * @returns {Object} Partie contenant le nombre et les pseudos des joueurs.
  */
 export function createGame(nb, pseudos) {
     if (pseudos.length !== nb) {
@@ -27,7 +27,7 @@ export function createGame(nb, pseudos) {
 
 /**
  * Valide un vote en fonction de la règle et du tour.
- * @param {(number|string)[]} votes
+ * @param {Array.<(number|string)>} votes
  * @param {string} rule
  * @param {number} turn
  * @returns {number} La carte retenue ou -1 si aucun consensus n'est atteint.
@@ -55,10 +55,10 @@ export function validateVote(votes, rule, turn) {
 
 /**
  * Détermine l'issue d'un tour de vote, y compris les demandes de pause.
- * @param {(number|string)[]} votes
+ * @param {Array.<(number|string)>} votes
  * @param {string} rule
  * @param {number} turn
- * @returns {{status: "pause"|"retry"|"revote"|"consensus", value?: number}}
+ * @returns {Object} Résultat avec un statut et, en cas de consensus, la valeur retenue.
  */
 export function resolveVoteRound(votes, rule, turn) {
     if (!Array.isArray(votes) || votes.length === 0) {
@@ -79,9 +79,9 @@ export function resolveVoteRound(votes, rule, turn) {
 
 /**
  * Complète les estimations manquantes pour produire un export de backlog entier.
- * @param {{fonctionnalites: {id: string, titre: string}[]}} backlog
- * @param {{id: string, titre: string, difficulte: number}[]} estimations
- * @returns {{id: string, titre: string, difficulte: number}[]}
+ * @param {Object} backlog Backlog contenant les fonctionnalités à estimer.
+ * @param {Array.<Object>} estimations Estimations déjà validées.
+ * @returns {Array.<Object>} Estimations complétées avec -1 pour les fonctionnalités non estimées.
  */
 export function completeEstimations(backlog, estimations) {
     return backlog.fonctionnalites.map((feature, index) =>
@@ -94,8 +94,8 @@ export function completeEstimations(backlog, estimations) {
 
 /**
  * Prépare la reprise d'un export incomplet à sa première fonctionnalité non estimée.
- * @param {{id: string, titre: string, difficulte: number}[]} fonctionnalites
- * @returns {{featureIndex: number, estimations: {id: string, titre: string, difficulte: number}[]}}
+ * @param {Array.<Object>} fonctionnalites Fonctionnalités avec leur difficulté estimée.
+ * @returns {Object} Index de la première estimation à -1 et estimations déjà validées.
  */
 export function getIncompleteProgress(fonctionnalites) {
     if (!Array.isArray(fonctionnalites) || fonctionnalites.length === 0
