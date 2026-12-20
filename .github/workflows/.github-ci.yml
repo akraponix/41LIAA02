@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   test:
@@ -33,14 +33,10 @@ jobs:
     - name: Setup Node
       uses: actions/setup-node@v4
 
-    - name : Install JsDoc
-      run : npm install -g jsdoc
-
     - name: Generate Documentation
       run: npx -y jsdoc -r src/engine -d out
 
     - name: Deploy Documentation
-    
       uses: peaceiris/actions-gh-pages@v3
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
